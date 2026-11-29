@@ -104,6 +104,20 @@ The launch sequence is in [`docs/launch/launch-plan.md`](docs/launch/launch-plan
 
 <hr>
 
+## Cleaning build output
+
+Native Android builds create gigabytes of generated files (four CPU types of every native module). To reclaim the space safely, from anywhere in the repo:
+
+```powershell
+.\scripts\clean.ps1 -DryRun     # show what would be deleted
+.\scripts\clean.ps1             # build output and caches
+.\scripts\clean.ps1 -Deep -Gradle   # also node_modules and the shared Gradle cache
+```
+
+macOS, Linux and Git Bash: `scripts/clean.sh [--dry-run] [--deep] [--gradle]`. Only generated folders are removed; source and git history are never touched.
+
+<hr>
+
 ## Git workflow
 
 Each OpenSpec change gets its own branch off `main`, merged back with `--no-ff` once done. Never commit feature work directly to `main`. See [`CLAUDE.md`](CLAUDE.md).
